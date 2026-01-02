@@ -1,0 +1,68 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+.eggs
+*.egg-info
+.installed.cfg
+*.egg
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Virtual environments
+venv
+.venv
+env
+.env
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Testing
+.coverage
+htmlcov
+.tox
+
+# Build
+build
+dist
+*.manifest
+*.spec
+
+# Jupyter
+.ipynb_checkpoints
+
+# Documentation
+docs/_build
+
+# Docker
+docker/
+!docker/Dockerfile
+!docker/docker-compose.yaml
+
+# Data (optional - uncomment to include)
+# data/
+
+# Notebooks
+notebooks/
+
+# Logs
+logs/
+*.log
+
+# MLflow artifacts (for local development)
+mlruns/
+
+# OS
+.DS_Store
+Thumbs.db
