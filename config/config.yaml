@@ -1,0 +1,119 @@
+# ML Lifecycle Configuration
+# ==========================
+
+# Project Settings
+project:
+  name: "ml-lifecycle"
+  version: "0.1.0"
+  environment: "development"  # development, staging, production
+
+# Data Settings
+data:
+  raw_data_path: "data/raw"
+  processed_data_path: "data/processed"
+  validation_results_path: "data/validation"
+  train_test_split: 0.2
+  random_seed: 42
+
+# Feature Store Settings
+features:
+  feature_store_path: "data/features"
+  cache_enabled: true
+  cache_ttl_hours: 24
+
+# Data Validation Settings
+validation:
+  enabled: true
+  fail_on_error: true
+  expectations_suite: "default_suite"
+  checks:
+    - null_check
+    - type_check
+    - range_check
+    - distribution_check
+
+# Model Training Settings
+training:
+  experiment_name: "ml-lifecycle-experiments"
+  default_model: "random_forest"
+  hyperparameter_tuning: true
+  cross_validation_folds: 5
+
+  models:
+    random_forest:
+      n_estimators: [100, 200, 300]
+      max_depth: [10, 20, null]
+      min_samples_split: [2, 5, 10]
+
+    xgboost:
+      n_estimators: [100, 200]
+      max_depth: [3, 6, 9]
+      learning_rate: [0.01, 0.1, 0.3]
+
+# Model Evaluation Settings
+evaluation:
+  metrics:
+    classification:
+      - accuracy
+      - precision
+      - recall
+      - f1_score
+      - roc_auc
+    regression:
+      - mse
+      - rmse
+      - mae
+      - r2
+
+  threshold:
+    min_accuracy: 0.8
+    min_f1_score: 0.75
+
+# Model Registry Settings
+registry:
+  backend: "mlflow"
+  tracking_uri: "mlruns"
+  artifact_location: "artifacts"
+  model_name: "ml-lifecycle-model"
+
+  stages:
+    - None
+    - Staging
+    - Production
+    - Archived
+
+# Staging Settings
+staging:
+  enabled: true
+  validation_dataset: "data/staging/validation.csv"
+  performance_threshold: 0.9
+  shadow_mode: true
+  canary_percentage: 10
+
+# Deployment Settings
+deployment:
+  backend: "fastapi"
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+
+  health_check:
+    enabled: true
+    interval_seconds: 30
+
+  monitoring:
+    enabled: true
+    log_predictions: true
+    drift_detection: true
+    drift_threshold: 0.1
+
+# Logging Settings
+logging:
+  level: "INFO"
+  format: "json"
+  output:
+    - console
+    - file
+  file_path: "logs/ml-lifecycle.log"
+  rotation: "daily"
+  retention_days: 30

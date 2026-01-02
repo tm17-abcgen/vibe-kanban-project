@@ -1,0 +1,70 @@
+# Logging Configuration
+# ====================
+
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  standard:
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    datefmt: "%Y-%m-%d %H:%M:%S"
+
+  json:
+    class: structlog.stdlib.ProcessorFormatter
+    processor: structlog.processors.JSONRenderer()
+    foreign_pre_chain:
+      - structlog.contextvars.merge_contextvars
+      - structlog.processors.add_log_level
+      - structlog.processors.TimeStamper(fmt="iso")
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: INFO
+    formatter: standard
+    stream: ext://sys.stdout
+
+  file:
+    class: logging.handlers.RotatingFileHandler
+    level: DEBUG
+    formatter: json
+    filename: logs/ml-lifecycle.log
+    maxBytes: 10485760  # 10MB
+    backupCount: 5
+    encoding: utf8
+
+  error_file:
+    class: logging.handlers.RotatingFileHandler
+    level: ERROR
+    formatter: json
+    filename: logs/ml-lifecycle-errors.log
+    maxBytes: 10485760
+    backupCount: 5
+    encoding: utf8
+
+loggers:
+  ml_lifecycle:
+    level: DEBUG
+    handlers:
+      - console
+      - file
+      - error_file
+    propagate: false
+
+  mlflow:
+    level: WARNING
+    handlers:
+      - console
+    propagate: false
+
+  uvicorn:
+    level: INFO
+    handlers:
+      - console
+    propagate: false
+
+root:
+  level: INFO
+  handlers:
+    - console
+    - file
